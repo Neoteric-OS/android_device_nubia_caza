@@ -4,7 +4,6 @@ vendor.camera.aux.packagelist=com.android.camera,org.codeaurora.snapcam
 
 # Media
 media.aac_51_output_enabled=true
-media.settings.xml=/vendor/etc/media_profiles_pineapple.xml
 ro.media.recorder-max-base-layer-fps=60
 
 # WiFi display
