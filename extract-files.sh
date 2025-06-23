@@ -57,14 +57,7 @@ fi
 function blob_fixup() {
     case "${1}" in
         system/priv-app/NubiaCamera/NubiaCamera.apk)
-            local temp_dir=$(mktemp -d)
-            apktool d -f -r "${2}" -o "${temp_dir}"
-            local smali_file=$(find "${temp_dir}" -name "*.smali" -exec grep -l "SettingHighFps" {} \; 2>/dev/null | head -1)
-            if [[ -n "$smali_file" ]]; then
-                sed -i 's/invoke-interface {p1, v0, v1}, Ljava\/util\/Map;->put(Ljava\/lang\/Object;Ljava\/lang\/Object;)Ljava\/lang\/Object;/invoke-interface {p1, v0, v2}, Ljava\/util\/Map;->put(Ljava\/lang\/Object;Ljava\/lang\/Object;)Ljava\/lang\/Object;/' "$smali_file"
-            fi
-            apktool b "${temp_dir}" -o "${2}"
-            rm -rf "${temp_dir}"
+            apktool_patch "${2}" "${MY_DIR}/nubia-camera-patches" -r
             ;;
         vendor/bin/qcc-vendor | vendor/bin/qms | vendor/bin/xtra-daemon | vendor/lib64/libcne.so | vendor/lib64/libqcc_sdk.so | vendor/lib64/libqms_client.so)
             grep -q "libbinder_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbinder_shim.so" "${2}"
