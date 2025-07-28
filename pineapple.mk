@@ -349,6 +349,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     CarrierConfig \
     FrameworksResCommon \
+    SettingsProviderResCaza \
     SettingsResCommon \
     SystemUIResCommon \
     TelephonyResCommon \
