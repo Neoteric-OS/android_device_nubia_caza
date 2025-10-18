@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+
+    <!-- Trigger buttons -->
+    <string name="trigger_buttons_title">Trigger buttons</string>
+    <string name="trigger_buttons_summary">Enable or disable trigger buttons</string>
+    <string name="trigger_buttons_enable_title">Enable trigger buttons</string>
+    <string name="trigger_buttons_enable_summary">Allow trigger buttons to function normally</string>
+
+    <!-- QS Settings -->
+    <string name="qs_tile_on">On</string>
+    <string name="qs_tile_off">Off</string>
+</resources>

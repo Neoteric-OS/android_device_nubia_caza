@@ -357,6 +357,10 @@ PRODUCT_PACKAGES += \
     WifiResTarget \
     WifiResTarget_spf
 
+# Parts
+PRODUCT_PACKAGES += \
+    NubiaParts
+
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
