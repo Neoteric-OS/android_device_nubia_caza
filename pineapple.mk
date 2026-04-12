@@ -506,16 +506,10 @@ PRODUCT_PACKAGES += \
 
 # Vibrator
 PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service
+    android.hardware.vibrator.service.caza.richtap
 
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-V1-ndk_platform.vendor
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
-
-$(call soong_config_set,qti_vibrator,effect_lib,libqtivibratoreffect.nubia_caza-richtap)
-$(call soong_config_set_bool,qti_vibrator,use_effect_stream,true)
 
 # Weaver
 PRODUCT_PACKAGES += \

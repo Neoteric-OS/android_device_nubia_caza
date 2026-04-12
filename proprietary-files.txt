@@ -1772,6 +1772,10 @@ vendor/lib64/libGPMTEEC_vendor.so
 vendor/lib64/libGPTEE_vendor.so
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
+# Vibrator
+odm/etc/aac_richtap.config
+-vendor/lib64/libaacvibrator.so
+
 # VM
 vendor/bin/vmmgr
 vendor/etc/init/vmmgr.rc
