@@ -4,6 +4,8 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <string name="nubia_title">Nubia settings</string>
+    <string name="nubia_summary">Additional device specific tweaks</string>
 
     <!-- Trigger buttons -->
     <string name="trigger_buttons_title">Trigger buttons</string>
