@@ -221,6 +221,9 @@ persist.vendor.radio.testTimerA=30
 persist.vendor.radio.testTimerB=30
 persist.vendor.radio.voice_on_lte=1
 
+# SSR
+persist.vendor.ssr.restart_level=ALL_ENABLE
+
 # SoC
 ro.soc.manufacturer=QTI
 
