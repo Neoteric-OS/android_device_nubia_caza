@@ -11,6 +11,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import org.lineageos.settings.trigger.TriggerActivity
+import org.lineageos.settings.trigger.TriggerTileService
 
 class TileActivity : Activity() {
 
@@ -22,7 +23,7 @@ class TileActivity : Activity() {
 
         val targetActivity =
             when (sourceClass?.className) {
-                "org.lineageos.settings.trigger.TriggerTileService" -> TriggerActivity::class.java
+                TriggerTileService::class.java.name -> TriggerActivity::class.java
                 else -> null
             }
 
