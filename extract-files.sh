@@ -69,6 +69,9 @@ function blob_fixup() {
         vendor/bin/qcc-vendor | vendor/bin/qms | vendor/bin/xtra-daemon | vendor/lib64/libcne.so | vendor/lib64/libqcc_sdk.so | vendor/lib64/libqms_client.so)
             grep -q "libbinder_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbinder_shim.so" "${2}"
             ;;
+        vendor/bin/hw/vendor.qti.media.c2@1.0-service | vendor/bin/hw/vendor.qti.media.c2audio@1.0-service)
+            perl -i -pe 's/\x00\x21\x80\x52/\x00\x24\x80\x52/g' "${2}"
+            ;;
         vendor/etc/wifi/wpa_supplicant_overlay.conf)
             sed -i 's/^driver_param="no_rrm=1"/driver_param="use_p2p_group_interface=1 no_rrm=1"/' "${2}"
             ;;
