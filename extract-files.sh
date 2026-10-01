@@ -63,7 +63,7 @@ function blob_fixup() {
             grep -q "libbinder_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbinder_shim.so" "${2}"
             ;;
         vendor/bin/hw/vendor.qti.media.c2@1.0-service | vendor/bin/hw/vendor.qti.media.c2audio@1.0-service)
-            perl -i -pe 's/\x00\x21\x80\x52/\x00\x24\x80\x52/g' "${2}"
+            perl -i -pe 's/\x00\x21\x80\x52/\x00\x22\x80\x52/g' "${2}"
             ;;
         system_ext/etc/seccomp_policy/tcmd.policy|vendor/etc/seccomp_policy/atfwd@2.0.policy|vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy|vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy|vendor/etc/seccomp_policy/qti-systemd.policy)
             grep -q "lseek: 1" "${2}" || echo "lseek: 1" >> "${2}"
