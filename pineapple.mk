@@ -341,9 +341,7 @@ PRODUCT_PACKAGES += \
     com.android.nfc_extras \
     Tag
 
-# NubiaParts
-$(call inherit-product, packages/apps/NubiaParts/config.mk)
-
+# Game switch
 PRODUCT_PACKAGES += \
     NubiaGameSwitch
 
