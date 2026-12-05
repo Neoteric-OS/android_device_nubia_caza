@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<haptic-feedback-constants>
+    <!-- KEYBOARD_TAP -->
+    <constant id="3">
+        <vibration-effect>
+            <predefined-effect name="tick" />
+        </vibration-effect>
+    </constant>
+    <!-- KEYBOARD_RELEASE -->
+    <constant id="7">
+        <vibration-effect>
+            <predefined-effect name="tick" />
+        </vibration-effect>
+    </constant>
+</haptic-feedback-constants>
