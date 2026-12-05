@@ -424,6 +424,7 @@ TARGET_USE_AIDL_QTI_BT_AUDIO := true
 PRODUCT_PACKAGES += \
     libandroid_runtime_lazy.vendor \
     libprotobuf-cpp-full \
+    libprotobuf-cpp-full-21.7 \
     libnetutils.vendor \
     librmnetctl
 

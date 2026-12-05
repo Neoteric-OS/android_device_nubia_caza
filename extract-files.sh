@@ -62,6 +62,9 @@ function blob_fixup() {
         vendor/bin/qcc-vendor | vendor/bin/qms | vendor/bin/xtra-daemon | vendor/lib64/libcne.so | vendor/lib64/libqcc_sdk.so | vendor/lib64/libqms_client.so)
             grep -q "libbinder_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbinder_shim.so" "${2}"
             ;;
+        system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so)
+            "${PATCHELF}" --replace-needed "libprotobuf-cpp-full.so" "libprotobuf-cpp-full-21.7.so" "${2}"
+            ;;
         vendor/bin/hw/vendor.qti.media.c2@1.0-service | vendor/bin/hw/vendor.qti.media.c2audio@1.0-service)
             perl -i -pe 's/\x00\x21\x80\x52/\x00\x22\x80\x52/g' "${2}"
             ;;
