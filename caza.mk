@@ -13,9 +13,9 @@ $(call inherit-product, device/nubia/caza/pineapple.mk)
 # Device identifier
 PRODUCT_DEVICE := caza
 PRODUCT_NAME := caza
-PRODUCT_BRAND := Nubia
+PRODUCT_BRAND := nubia
 PRODUCT_MODEL := NX721J
-PRODUCT_MANUFACTURER := ZTE
+PRODUCT_MANUFACTURER := nubia
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="PQ83A01-UN PQ83A01 15 AQ3A.240812.002 20250916.013811 release-keys" \
