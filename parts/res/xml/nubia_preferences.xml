@@ -6,11 +6,4 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
-    <Preference
-        android:key="trigger"
-        android:icon="@drawable/ic_triggers"
-        android:summary="@string/trigger_buttons_summary"
-        android:title="@string/trigger_buttons_title">
-        <intent android:action="org.lineageos.settings.TRIGGER_SETTINGS" />
-    </Preference>
 </PreferenceScreen>

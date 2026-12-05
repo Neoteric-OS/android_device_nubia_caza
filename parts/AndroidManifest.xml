@@ -7,31 +7,11 @@
     package="org.lineageos.settings"
     android:sharedUserId="android.uid.system">
 
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
-
     <application
         android:icon="@mipmap/ic_launcher"
         android:label="@string/device_settings_app_name"
         android:persistent="true"
         android:theme="@style/Theme.SubSettingsBase.Expressive">
-
-        <receiver
-            android:name=".BootReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </receiver>
-
-        <activity
-            android:name=".TileActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name=".nubia.NubiaActivity"
@@ -51,26 +31,5 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_nubia"/>
         </activity>
-
-        <activity
-            android:name=".trigger.TriggerActivity"
-            android:label="@string/trigger_buttons_title"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="org.lineageos.settings.TRIGGER_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <service
-            android:name=".trigger.TriggerTileService"
-            android:exported="true"
-            android:label="@string/trigger_buttons_title"
-            android:icon="@drawable/ic_triggers"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE"/>
-            </intent-filter>
-        </service>
     </application>
 </manifest>
