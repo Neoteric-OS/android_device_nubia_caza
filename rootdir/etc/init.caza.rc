@@ -19,6 +19,9 @@ on boot
     chmod 0666 /dev/stune/background/cgroup.procs
     chmod 0666 /dev/stune/top-app/cgroup.procs
 
+    # Haptics factory calibration
+    copy /mnt/vendor/persist/sensors/vibrate_data.txt /sys/bus/i2c/drivers/haptic_hv/1-005a/vibrate_data
+
 # Migrate tasks again in case kernel threads are created during boot
 on property:sys.boot_completed=1
     copy_per_line /dev/cpuctl/tasks /dev/cpuctl/system/tasks
