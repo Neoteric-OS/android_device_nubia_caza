@@ -20,6 +20,7 @@
 
 static std::mutex sLock;
 static bool sGainDirty = false;
+static bool sPrebaked = false;
 
 namespace aidl {
 namespace android {
@@ -49,6 +50,10 @@ ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
 
 ndk::ScopedAStatus Vibrator::off() {
     std::lock_guard<std::mutex> lock(sLock);
+    if (sPrebaked) {
+        sPrebaked = false;
+        return ndk::ScopedAStatus::ok();
+    }
     aac_vibra_looper_stopPerformHe();
     ALOGD("Vibrator stopped!");
     return ndk::ScopedAStatus::ok();
@@ -57,6 +62,7 @@ ndk::ScopedAStatus Vibrator::off() {
 ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
                                 const std::shared_ptr<IVibratorCallback>& callback) {
     std::lock_guard<std::mutex> lock(sLock);
+    sPrebaked = false;
 
     int32_t ret = aac_vibra_looper_on(timeoutMs);
     if (ret < 0) {
@@ -152,6 +158,7 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
         }).detach();
     }
 
+    sPrebaked = true;
     *_aidl_return = ret;
     return ndk::ScopedAStatus::ok();
 }
