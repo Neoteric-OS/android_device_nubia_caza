@@ -1,2 +1,6 @@
+# Audio
+persist.vendor.audio.fluence.speaker=false
+ro.vendor.audio.sdk.fluencetype=fluence
+
 # Fwk detect
 ro.vendor.qti.va_odm.support=1
