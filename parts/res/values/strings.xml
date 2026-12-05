@@ -5,4 +5,32 @@
 -->
 <resources>
     <string name="nubia_title">Nubia settings</string>
+
+    <!-- Sliding switch -->
+    <string name="slider_title">Sliding switch</string>
+    <string name="slider_summary">Choose what the sliding switch does</string>
+    <string name="slider_enable_title">Use sliding switch</string>
+    <string name="slider_action_title">Action</string>
+    <string name="slider_action_app">Launch app</string>
+    <string name="slider_action_flashlight">Toggle flashlight</string>
+    <string name="slider_action_ringer">Change ringer mode</string>
+    <string name="slider_action_rotation_lock">Toggle rotation lock</string>
+    <string name="slider_action_dnd">Toggle Do Not Disturb</string>
+    <string name="slider_app_title">App to launch</string>
+    <string name="slider_ringer_title">Ringer behavior</string>
+    <string name="slider_ringer_vibrate">Toggle vibrate</string>
+    <string name="slider_ringer_silent">Toggle silent</string>
+    <string name="slider_ringer_cycle">Cycle all modes</string>
+    <string name="slider_ringer_dialog_title">Show volume panel</string>
+    <string name="slider_ringer_dialog_summary">Show the volume panel when the ringer mode changes</string>
+    <string name="slider_dnd_title">Do Not Disturb mode</string>
+    <string name="slider_dnd_silence">Total silence</string>
+    <string name="slider_dnd_alarms">Alarms only</string>
+    <string name="slider_dnd_priority">Priority only</string>
+    <string name="slider_vibrate_title">Vibrate on action</string>
+    <string name="slider_vibrate_summary">Vibrate when the switch is moved</string>
+    <string name="slider_screen_off_title">Handle while screen off</string>
+    <string name="slider_screen_off_summary">Run the action while the screen is off</string>
+    <string name="slider_wake_title">Wake device</string>
+    <string name="slider_wake_summary">Turn the screen on when the switch is moved</string>
 </resources>

@@ -6,4 +6,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
+    <Preference
+        android:key="slider"
+        android:icon="@drawable/ic_slider"
+        android:summary="@string/slider_summary"
+        android:title="@string/slider_title">
+        <intent android:action="org.lineageos.settings.SLIDER_SETTINGS" />
+    </Preference>
 </PreferenceScreen>

@@ -310,10 +310,6 @@ PRODUCT_PACKAGES += \
     com.android.nfc_extras \
     Tag
 
-# Game switch
-PRODUCT_PACKAGES += \
-    NubiaGameSwitch
-
 # Overlays
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay \

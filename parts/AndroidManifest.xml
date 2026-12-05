@@ -31,5 +31,28 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_nubia"/>
         </activity>
+
+        <activity
+            android:name=".slider.SliderActivity"
+            android:label="@string/slider_title"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.lineageos.settings.SLIDER_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".slider.UnlockTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name=".slider.SliderReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
     </application>
 </manifest>

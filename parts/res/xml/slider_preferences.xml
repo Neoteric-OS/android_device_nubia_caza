@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="slider_enable"
+        android:title="@string/slider_enable_title"
+        android:defaultValue="false" />
+
+    <ListPreference
+        android:key="slider_action"
+        android:title="@string/slider_action_title"
+        android:dialogTitle="@string/slider_action_title"
+        android:entries="@array/slider_action_entries"
+        android:entryValues="@array/slider_action_values"
+        android:summary="%s"
+        android:dependency="slider_enable" />
+
+    <ListPreference
+        android:key="slider_app"
+        android:title="@string/slider_app_title"
+        android:dialogTitle="@string/slider_app_title"
+        android:summary="%s"
+        android:dependency="slider_enable" />
+
+    <ListPreference
+        android:key="slider_ringer"
+        android:title="@string/slider_ringer_title"
+        android:dialogTitle="@string/slider_ringer_title"
+        android:entries="@array/slider_ringer_entries"
+        android:entryValues="@array/slider_ringer_values"
+        android:defaultValue="1"
+        android:summary="%s"
+        android:dependency="slider_enable" />
+
+    <SwitchPreferenceCompat
+        android:key="slider_ringer_dialog"
+        android:title="@string/slider_ringer_dialog_title"
+        android:summary="@string/slider_ringer_dialog_summary"
+        android:defaultValue="false"
+        android:dependency="slider_enable" />
+
+    <ListPreference
+        android:key="slider_dnd"
+        android:title="@string/slider_dnd_title"
+        android:dialogTitle="@string/slider_dnd_title"
+        android:entries="@array/slider_dnd_entries"
+        android:entryValues="@array/slider_dnd_values"
+        android:defaultValue="2"
+        android:summary="%s"
+        android:dependency="slider_enable" />
+
+    <SwitchPreferenceCompat
+        android:key="slider_vibrate"
+        android:title="@string/slider_vibrate_title"
+        android:summary="@string/slider_vibrate_summary"
+        android:defaultValue="true"
+        android:dependency="slider_enable" />
+
+    <SwitchPreferenceCompat
+        android:key="slider_screen_off"
+        android:title="@string/slider_screen_off_title"
+        android:summary="@string/slider_screen_off_summary"
+        android:defaultValue="true"
+        android:dependency="slider_enable" />
+
+    <SwitchPreferenceCompat
+        android:key="slider_wake"
+        android:title="@string/slider_wake_title"
+        android:summary="@string/slider_wake_summary"
+        android:defaultValue="false"
+        android:dependency="slider_screen_off" />
+</PreferenceScreen>
