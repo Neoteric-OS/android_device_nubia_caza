@@ -1775,6 +1775,9 @@ vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 # Vibrator
 odm/etc/aac_richtap.config
 -vendor/lib64/libaacvibrator.so
+product/media/richtap/Click.he:vendor/etc/richtapresources/click.he
+product/media/richtap/LongClick.he:vendor/etc/richtapresources/heavy_click.he
+product/media/richtap/Text_select.he:vendor/etc/richtapresources/tick.he
 
 # VM
 vendor/bin/vmmgr
