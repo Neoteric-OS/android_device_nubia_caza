@@ -77,7 +77,7 @@ function blob_fixup() {
         vendor/lib64/libVoiceSdk.so|vendor/lib64/libcapiv2uvvendor.so|vendor/lib64/liblistensoundmodel2vendor.so)
             "${PATCHELF}" --replace-needed "libtensorflowlite_c.so" "libtensorflowlite_c_vendor.so" "${2}"
             ;;
-        vendor/lib64/libin_display.so | vendor/lib64/libyuv_udc.so)
+        vendor/lib64/libai_tflite.so | vendor/lib64/libin_display.so | vendor/lib64/libmfnr_network.so | vendor/lib64/libsky_seg_toning_320.so | vendor/lib64/libyuv_sr.so | vendor/lib64/libyuv_udc.so)
             "${PATCHELF}" --replace-needed "libtensorflowlite_gpu_jni.so" "libtensorflowlite_gpu_jni_oem.so" "${2}"
             ;;
         vendor/lib64/libNubiaImageAlgorithmVD.so)
