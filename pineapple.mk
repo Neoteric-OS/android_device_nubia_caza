@@ -316,7 +316,7 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
-    CarrierConfig \
+    CarrierConfigOverlay \
     FrameworksResCommon \
     SettingsProviderResCaza \
     SettingsResCommon \

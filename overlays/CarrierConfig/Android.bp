@@ -4,7 +4,7 @@
 //
 
 runtime_resource_overlay {
-    name: "CarrierConfig",
+    name: "CarrierConfigOverlay",
     device_specific: true,
     aaptflags: ["--keep-raw-values"],
 }
