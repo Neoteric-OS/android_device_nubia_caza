@@ -105,6 +105,7 @@ TARGET_KERNEL_CONFIG := \
     oem/pineapple_diff.config \
     oem/boards/cerro_diff.config
 
+TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_BOARD_PLATFORM=$(TARGET_BOARD_PLATFORM)
 TARGET_KERNEL_SOURCE := kernel/nubia/sm8650
 TARGET_KERNEL_EXT_MODULE_ROOT := kernel/nubia/sm8650-modules
 
