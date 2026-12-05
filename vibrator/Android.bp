@@ -24,5 +24,6 @@ cc_binary {
         "libbinder_ndk",
         "libaacvibrator",
         "android.hardware.vibrator-V2-ndk",
+        "vendor.aac.hardware.richtap.vibrator-V2-ndk",
     ],
 }

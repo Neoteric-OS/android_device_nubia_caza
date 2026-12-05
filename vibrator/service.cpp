@@ -10,13 +10,17 @@
 #include "Vibrator.h"
 
 using aidl::android::hardware::vibrator::Vibrator;
+using aidl::vendor::aac::hardware::richtap::vibrator::RichtapVibrator;
 
 int main() {
     ABinderProcess_setThreadPoolMaxThreadCount(0);
     std::shared_ptr<Vibrator> vib = ndk::SharedRefBase::make<Vibrator>();
+    std::shared_ptr<RichtapVibrator> richtap = ndk::SharedRefBase::make<RichtapVibrator>();
+    ndk::SpAIBinder vibBinder = vib->asBinder();
+    CHECK(AIBinder_setExtension(vibBinder.get(), richtap->asBinder().get()) == STATUS_OK);
 
     const std::string instance = std::string() + Vibrator::descriptor + "/default";
-    binder_status_t status = AServiceManager_addService(vib->asBinder().get(), instance.c_str());
+    binder_status_t status = AServiceManager_addService(vibBinder.get(), instance.c_str());
     CHECK(status == STATUS_OK);
 
     ABinderProcess_joinThreadPool();

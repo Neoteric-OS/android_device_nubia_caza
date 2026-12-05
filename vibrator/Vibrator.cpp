@@ -12,6 +12,8 @@
 #include <mutex>
 #include <thread>
 
+#include <unistd.h>
+
 #include "aac_vibra_function.h"
 
 #define RICHTAP_LIGHT_STRENGTH 79
@@ -266,4 +268,111 @@ ndk::ScopedAStatus Vibrator::composePwle(const std::vector<PrimitivePwle>& compo
 }  // namespace vibrator
 }  // namespace hardware
 }  // namespace android
+}  // namespace aidl
+
+namespace aidl {
+namespace vendor {
+namespace aac {
+namespace hardware {
+namespace richtap {
+namespace vibrator {
+
+static ndk::ScopedAStatus notify(const std::shared_ptr<IRichtapCallback>& callback, int32_t ret) {
+    if (callback != nullptr) callback->onCallback(ret);
+    return ret < 0 ? ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC))
+                   : ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus RichtapVibrator::init(const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, 0);
+}
+
+ndk::ScopedAStatus RichtapVibrator::setDynamicScale(
+        int32_t scale, const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, aac_vibra_dynamic_scale(scale));
+}
+
+ndk::ScopedAStatus RichtapVibrator::setF0(int32_t f0,
+                                          const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, aac_vibra_setting_f0(f0));
+}
+
+ndk::ScopedAStatus RichtapVibrator::stop(const std::shared_ptr<IRichtapCallback>& callback) {
+    std::lock_guard<std::mutex> lock(sLock);
+    sPrebaked = false;
+    aac_vibra_looper_stopPerformHe();
+    return notify(callback, 0);
+}
+
+ndk::ScopedAStatus RichtapVibrator::setAmplitude(
+        int32_t amplitude, const std::shared_ptr<IRichtapCallback>& callback) {
+    std::lock_guard<std::mutex> lock(sLock);
+    int32_t ret = aac_vibra_setAmplitude(amplitude);
+    if (ret == 0) sGainDirty = amplitude != 0xFF;
+    return notify(callback, ret);
+}
+
+ndk::ScopedAStatus RichtapVibrator::performHeParam(
+        int32_t interval, int32_t amplitude, int32_t freq,
+        const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, aac_vibra_looper_performParam(interval, amplitude, freq) ? 0 : -1);
+}
+
+ndk::ScopedAStatus RichtapVibrator::off(const std::shared_ptr<IRichtapCallback>& callback) {
+    std::lock_guard<std::mutex> lock(sLock);
+    if (sPrebaked) {
+        sPrebaked = false;
+        return notify(callback, 0);
+    }
+    aac_vibra_looper_stopPerformHe();
+    return notify(callback, 0);
+}
+
+ndk::ScopedAStatus RichtapVibrator::on(int32_t timeoutMs,
+                                       const std::shared_ptr<IRichtapCallback>& callback) {
+    std::lock_guard<std::mutex> lock(sLock);
+    sPrebaked = false;
+    return notify(callback, aac_vibra_looper_on(timeoutMs));
+}
+
+ndk::ScopedAStatus RichtapVibrator::perform(int32_t effectId, int8_t strength,
+                                            const std::shared_ptr<IRichtapCallback>& callback,
+                                            int32_t* _aidl_return) {
+    std::lock_guard<std::mutex> lock(sLock);
+    *_aidl_return = aac_vibra_looper_prebaked_effect(effectId, strength);
+    if (*_aidl_return >= 0) sPrebaked = true;
+    return notify(callback, *_aidl_return);
+}
+
+ndk::ScopedAStatus RichtapVibrator::performEnvelope(
+        const std::vector<int32_t>& envInfo, bool fastFlag,
+        const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, aac_vibra_looper_envelope(envInfo.data(), envInfo.size(), fastFlag));
+}
+
+ndk::ScopedAStatus RichtapVibrator::performRtp(const ndk::ScopedFileDescriptor& hdl,
+                                               const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, aac_vibra_looper_rtp(dup(hdl.get())));
+}
+
+ndk::ScopedAStatus RichtapVibrator::performHe(int32_t looper, int32_t interval, int32_t amplitude,
+                                              int32_t freq, const std::vector<int32_t>& he,
+                                              const std::shared_ptr<IRichtapCallback>& callback) {
+    std::lock_guard<std::mutex> lock(sLock);
+    int32_t ret = aac_vibra_looper_post(he.data(), he.size(), interval, looper, amplitude, freq);
+    if (ret >= 0) sPrebaked = true;
+    return notify(callback, ret);
+}
+
+ndk::ScopedAStatus RichtapVibrator::setHapticParam(
+        const std::vector<int32_t>& data __unused, int32_t length __unused,
+        const std::shared_ptr<IRichtapCallback>& callback) {
+    return notify(callback, 0);
+}
+
+}  // namespace vibrator
+}  // namespace richtap
+}  // namespace hardware
+}  // namespace aac
+}  // namespace vendor
 }  // namespace aidl
